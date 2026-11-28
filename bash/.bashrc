@@ -29,6 +29,7 @@ unset rc
 export EDITOR="nvim"
 export TERMINAL="kitty"
 export FZF_DEFAULT_OPTS='
+	--multi
 	--prompt="ƒ: " --pointer="➜" --marker="+"
 	--layout=reverse --height=40% --border
 	--color=fg:#ebdbb2,bg:#282828
@@ -36,15 +37,14 @@ export FZF_DEFAULT_OPTS='
 	--color=hl:#fe8019,hl+:#fe8019
 	--color=info:#bdae93,header:#ebdbb2
 	--color=prompt:#bdae93,pointer:#bdae93
-	--color=marker:#fabd2f,spinner:#d3869b
-	--bind=alt-k:up,alt-j:down'
+	--color=marker:#fabd2f,spinner:#d3869b'
 
 alias vim='nvim'
 alias vi='nvim'
 alias cl='clear'
-alias ls='lsd -a --group-directories-first'
-alias ll='lsd -al --group-directories-first'
-alias lll='lsd -al --group-directories-first --blocks permission,user,group,size,date,name'
+alias ls='eza -a --icons --group-directories-first'
+alias ll='eza -al --icons --git --group-directories-first --time-style="+%d-%b-%y %H:%M"'
+alias lll='eza -alg --icons --group-directories-first --time-style="+%d-%b-%y %H:%M"'
 
 set -o vi
 

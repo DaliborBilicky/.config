@@ -52,6 +52,7 @@ return {
 				["@string.special"] = { link = "Boolean" },
 				["@macro"] = { link = "Number" },
 				["@punctuation.delimiter"] = { fg = "#a89984" },
+				["@string.documentation"] = { link = "Comment" },
 			},
 			dim_inactive = false,
 			transparent_mode = true,

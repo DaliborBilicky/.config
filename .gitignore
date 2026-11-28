@@ -1,5 +1,3 @@
-.
-..
 .git
 abrt
 #bash
@@ -15,13 +13,11 @@ gtk-4.0
 ibus
 #kitty
 libreoffice
-#lsd
 matplotlib
 nautilus
 #nvim
 procps
 pulse
-#starship
 systemd
 #tmux
 vlc
