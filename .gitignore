@@ -1,4 +1,6 @@
 .git
+.thunderbird
+abiword
 abrt
 #bash
 btop
@@ -15,11 +17,18 @@ ibus
 libreoffice
 matplotlib
 nautilus
+nnn
 #nvim
 procps
 pulse
+qalculate
+ranger
+simple-scan
+sqlitebrowser
 systemd
+thunderbird
 #tmux
+vifm
 vlc
 yelp
 .gitignore

@@ -26,6 +26,21 @@ unset rc
 
 [[ -f ~/.config/bash/prompt.sh ]] && source ~/.config/bash/prompt.sh
 
+update() {
+    echo "=== 1/3: Updating Fedora DNF packages ==="
+    sudo dnf upgrade --refresh
+
+    if command -v flatpak >/dev/null 2>&1 && [ -n "$(flatpak list 2>/dev/null)" ]; then
+        echo -e "\n=== 2/3: Updating Flatpak apps & runtimes ==="
+        flatpak update
+    fi
+
+    if command -v fwupdmgr >/dev/null 2>&1; then
+        echo -e "\n=== 3/3: Checking hardware firmware (LVFS) ==="
+        fwupdmgr refresh && fwupdmgr update
+    fi
+}
+
 export EDITOR="nvim"
 export TERMINAL="kitty"
 export FZF_DEFAULT_OPTS='
