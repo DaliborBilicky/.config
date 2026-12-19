@@ -2,6 +2,7 @@
 .git
 #bash
 dconf
+gh
 gtk-3.0
 #kitty
 lxqt
