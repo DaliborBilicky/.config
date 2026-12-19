@@ -1,0 +1,69 @@
+* {
+    /* Farby Adwaita Dark */
+    bg:          #242424;
+    bg-alt:      #303030;
+    fg:          #ffffff;
+    fg-dim:      #9a9996;
+	accent:      #3e3e3e;
+    border-col:  #454545;
+
+    background-color: transparent;
+    text-color:       @fg;
+
+    /* Veľkosť textu – upravte číslo podľa potreby (napr. 14 alebo 16) */
+    font: "Sans 14";
+}
+
+window {
+    width:            560px;
+    background-color: @bg;
+    border:           1px;           /* Tenký border */
+    border-color:     @border-col;
+    border-radius:    8px;           /* Menšie zaoblenie */
+    padding:          8px;           /* Menší vnútorný okraj */
+}
+
+mainbox {
+    spacing: 6px;
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius:    6px;
+    padding:          8px 12px;
+    spacing:          8px;
+    children:         [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder:       "Hľadať aplikáciu...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines:   8;
+    spacing: 2px;
+}
+
+element {
+    padding:       8px 10px;
+    spacing:       10px;
+    border-radius: 6px;
+}
+
+element selected {
+    background-color: @accent;
+    text-color:       #ffffff;
+}
+
+element-icon {
+    size: 26px;
+}
+
+element-text {
+    vertical-align: 0.5;
+}

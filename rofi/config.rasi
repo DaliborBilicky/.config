@@ -1,0 +1,8 @@
+configuration {
+    modi: "drun";
+    show-icons: true;
+    icon-theme: "Adwaita";
+    display-drun: " ";
+    drun-display-format: "{name}";
+}
+@theme "~/.config/rofi/theme.rasi"

@@ -26,6 +26,7 @@ unset rc
 
 [[ -f ~/.config/bash/prompt.sh ]] && source ~/.config/bash/prompt.sh
 
+export GTK_THEME=Adwaita:dark
 export EDITOR="nvim"
 export TERMINAL="kitty"
 export FZF_DEFAULT_OPTS='
