@@ -1,46 +1,40 @@
-# Pozadie
-image=/home/dbi/Pictures/wallpaper.jpg
+image=/home/dbi/Pictures/wallpaper-lock.jpg
 scaling=fill
 color=1e1e1e
 
-# Správanie
 ignore-empty-password
-show-failed-attempts
 indicator-idle-visible
 
-# Písmo
 font=Inter
-font-size=16
+font-size=28
 
-# Kompaktný a čistý indikátor
-indicator-radius=45
-indicator-thickness=4
+indicator-radius=80
+indicator-thickness=3
 
-# Základný stav (všetky pomocné čiary vypnuté)
-inside-color=1e1e1e88
+layout-bg-color=00000000
+layout-border-color=00000000
+layout-text-color=dedddacc
+
+inside-color=00000000
 ring-color=ffffff44
 line-color=00000000
 separator-color=00000000
-text-color=ffffffdd
+text-color=dedddaff
 
-# Odozva pri písaní
-key-hl-color=ffffffff
-bs-hl-color=ffffff66
+key-hl-color=3584e4ff
+bs-hl-color=e01b24ff
 
-# Vymazanie hesla (bez čiernych okrajov)
-inside-clear-color=1e1e1e88
-ring-clear-color=ffffff88
+inside-clear-color=00000000
+ring-clear-color=9a9996ff
 line-clear-color=00000000
-text-clear-color=ffffffdd
+text-clear-color=dedddaff
 
-# Overovanie (GNOME modrá, bez čiernych okrajov)
-inside-ver-color=1e1e1e88
+inside-ver-color=00000000
 ring-ver-color=3584e4ff
 line-ver-color=00000000
 text-ver-color=ffffffff
 
-# Nesprávne heslo (GNOME červená, bez čiernych okrajov)
-inside-wrong-color=1e1e1e88
+inside-wrong-color=00000000
 ring-wrong-color=e01b24ff
 line-wrong-color=00000000
 text-wrong-color=ffffffff
