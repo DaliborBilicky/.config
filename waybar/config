@@ -1,5 +1,8 @@
 {
-    "layer": "top",
+	"layer": "overlay",
+	"start_hidden": true,
+	"exclusive": false,
+	"passthrough": false,
     "position": "top",
     "height": 34,
     "spacing": 0,

@@ -8,8 +8,12 @@
 }
 
 window#waybar {
-    background-color: #242424;
+    background-color: transparent;
     color: #eeeeec;
+}
+
+box.horizontal {
+    background-color: #242424;
 }
 
 #workspaces {
