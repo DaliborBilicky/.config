@@ -109,3 +109,21 @@ box.horizontal {
 #bluetooth.off {
     color: #888888;
 }
+
+tooltip {
+    background-color: #242424;
+    color: #eeeeec;
+    border: 1px solid #242424;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #eeeeec;
+    padding: 4px 8px;
+}
+
+tooltip decoration {
+    box-shadow: none;
+    border: none;
+    background-color: transparent;
+}

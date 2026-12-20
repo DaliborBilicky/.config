@@ -29,7 +29,7 @@
 
     "power-profiles-daemon": {
         "format": "{icon}",
-        "tooltip-format": "Režim napájania: {profile}\nOvládač: {driver}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
         "tooltip": true,
         "format-icons": {
             "default": "",
@@ -53,7 +53,7 @@
         "format-connected": "",
         "format-disabled": "󰂲",
         "format-off": "󰂲",
-        "tooltip-format": "{controller_alias}\n{num_connections} pripojených",
+        "tooltip-format": "{controller_alias}\n{num_connections} connected",
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
         "on-click": "blueman-manager"
