@@ -1,6 +1,6 @@
 #!/bin/bash
 
-IGNORE_LIST=("bash" "kitty" "nvim" "tmux" "sway" "swaylock" "rofi" "confupdate.sh")
+IGNORE_LIST=("bash" "kitty" "nvim" "tmux" "sway" "swaylock" "rofi" "waybar" "dunst" "confupdate.sh")
 
 if [ ! -d ".git" ]; then
     echo "Error: This is not a Git repository!"

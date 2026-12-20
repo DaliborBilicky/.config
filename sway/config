@@ -8,6 +8,8 @@ set $down j
 set $up k
 set $right l
 
+include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'
+
 input type:touchpad {
     dwt enabled
     tap enabled
@@ -28,6 +30,16 @@ input type:keyboard {
     xkb_variant ",qwerty"
     xkb_options "grp:alt_shift_toggle,ctrl:nocaps"
 }
+
+exec wl-paste --type text --watch cliphist store
+exec wl-paste --type image --watch cliphist store
+
+bindsym $mod+Shift+v exec sh -c 'choice=$(cliphist list | rofi -dmenu -display-columns 2 -p "Clipbord"); [ -n "$choice" ] && printf "%s" "$choice" | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl'
+
+unbindsym Print
+bindsym Print exec sh -c 'grim - | tee ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
+
+bindsym Shift+Print exec sh -c 'grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
 
 bindsym $mod+Shift+c reload
 
@@ -110,6 +122,7 @@ mode "resize" {
 bindsym $mod+r mode "resize"
 
 for_window [app_id="blueman-manager"] floating enable
+for_window [app_id="nm-connection-editor"] floating enable
 
 for_window [app_id="thunar" title="Rename.*"] floating enable
 for_window [app_id="thunar" title="File Operation Progress"] floating enable
@@ -123,6 +136,4 @@ client.focused_inactive        #303030   #242424      #cccccc   #303030     #303
 client.unfocused               #242424   #242424      #888888   #242424     #242424
 client.urgent                  #c01c28   #c01c28      #ffffff   #c01c28     #c01c28
 
-exec_always pkill wlsunset; wlsunset -t 5800 -T 5801
-
-include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'
+exec_always sh -c 'pkill wlsunset; wlsunset -t 5800 -T 5801'

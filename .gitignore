@@ -1,7 +1,9 @@
 .git
+abiword
 #bash
 btop
 dconf
+#dunst
 gh
 gtk-3.0
 gtk-4.0
@@ -16,10 +18,12 @@ pulse
 Thunar
 #tmux
 vlc
+#waybar
 xarchiver
 xfce4
 .gitignore
 #confupdate.sh
 mimeapps.list
+pavucontrol.ini
 user-dirs.dirs
 user-dirs.locale

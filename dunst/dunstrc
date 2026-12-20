@@ -1,0 +1,33 @@
+[global]
+    font = JetBrainsMono Nerd Font 11
+    background = "#242424"
+    foreground = "#eeeeec"
+    frame_color = "#444444"
+    frame_width = 2
+    corner_radius = 12
+    width = 320
+    offset = 10x10
+    origin = top-right
+    padding = 12
+    horizontal_padding = 12
+    gap_size = 6
+	enable_recursive_icon_lookup = true
+	icon_theme = Adwaita
+
+[urgency_low]
+    background = "#242424"
+    foreground = "#aaaaaa"
+    frame_color = "#333333"
+    timeout = 4
+
+[urgency_normal]
+    background = "#242424"
+    foreground = "#eeeeec"
+    frame_color = "#444444"
+    timeout = 6
+
+[urgency_critical]
+    background = "#242424"
+    foreground = "#ffffff"
+    frame_color = "#e01b24"
+    timeout = 0
