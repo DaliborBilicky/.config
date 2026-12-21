@@ -7,6 +7,7 @@ set $left h
 set $down j
 set $up k
 set $right l
+set $print $mod+Shift+s
 
 include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'
 
@@ -28,20 +29,20 @@ input type:pointer {
 input type:keyboard {
     xkb_layout "us,sk"
     xkb_variant ",qwerty"
-    xkb_options "grp:alt_shift_toggle,ctrl:nocaps"
+    xkb_options "grp:win_space_toggle,ctrl:nocaps"
 }
 
 exec wl-paste --type text --watch cliphist store
 exec wl-paste --type image --watch cliphist store
 
-bindsym $mod+Shift+v exec sh -c 'choice=$(cliphist list | rofi -dmenu -display-columns 2 -p "Clipbord"); [ -n "$choice" ] && printf "%s" "$choice" | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl'
+bindsym $mod+Control+v exec sh -c 'choice=$(cliphist list | rofi -dmenu -display-columns 2 -p "Clipbord"); [ -n "$choice" ] && printf "%s" "$choice" | cliphist decode | wl-copy && sleep 0.1 && wtype -M ctrl v -m ctrl'
 
 unbindsym Print
-bindsym Print exec sh -c 'grim - | tee ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
+bindsym $print exec sh -c 'grim - | tee ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
 
-bindsym Shift+Print exec sh -c 'grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
+bindsym Control+$print exec sh -c 'grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png | wl-copy'
 
-bindsym $mod+Shift+c reload
+bindsym $mod+Control+r reload
 
 bindsym $mod+f exec rofi -show drun -terminal 'kitty'
 bindsym $mod+w exec firefox
@@ -52,15 +53,10 @@ bindsym $mod+e exec thunar
 assign [app_id="thunar"] workspace number 3
 bindsym $mod+q kill
 
-bindsym $mod+b exec pkill -SIGUSR1 waybar
-bindgesture swipe:3:up exec pkill -SIGUSR1 waybar
-bindgesture swipe:3:down exec pkill -SIGUSR1 waybar
+bindsym Control+Mod1+Tab exec pkill -SIGUSR1 waybar
 
-floating_modifier $mod normal
-
-bindsym $mod+Shift+q exec swaynag -t warning -m 'Do you really want to exit sway?' -B 'Yes, exit sway' 'swaymsg exit'
-
-bindsym $mod+Control+l exec swaylock 
+bindsym $mod+XF86Favorites exec swaynag -t warning -m 'Do you really want to exit sway?' -B 'Yes, exit sway' 'swaymsg exit'
+bindsym XF86Favorites exec swaylock 
 
 bindsym $mod+$left focus left
 bindsym $mod+$down focus down
@@ -97,14 +93,12 @@ bindsym $mod+Shift+0 move container to workspace number 10
 bindsym $mod+s splith
 bindsym $mod+v splitv
 
-bindsym $mod+Shift+space floating toggle
-
-bindsym $mod+space focus mode_toggle
-
 bindsym $mod+a focus parent
 
-bindsym $mod+Shift+minus move scratchpad
-bindsym $mod+minus scratchpad show
+bindsym $mod+Return floating toggle
+bindsym $mod+Control+Return focus mode_toggle
+
+floating_modifier $mod normal
 
 mode "resize" {
     bindsym $left resize shrink width 10px
@@ -130,9 +124,7 @@ for_window [app_id="thunar" title="File Operation Progress"] floating enable
 
 default_border pixel 2
 default_floating_border pixel 2
-
-gaps inner 2
-gaps outer 2
+smart_borders on
 
 # syntax: client.<stav>        <border>  <background> <text>    <indicator> <child_border>
 client.focused                 #505050   #242424      #ffffff   #707070     #505050
@@ -140,4 +132,4 @@ client.focused_inactive        #303030   #242424      #cccccc   #303030     #303
 client.unfocused               #242424   #242424      #888888   #242424     #242424
 client.urgent                  #c01c28   #c01c28      #ffffff   #c01c28     #c01c28
 
-exec_always sh -c 'pkill wlsunset; wlsunset -t 5800 -T 5801'
+exec_always sh -c 'pkill wlsunset; wlsunset -t 5500 -T 5501'
