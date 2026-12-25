@@ -95,8 +95,8 @@ bindsym $mod+v splitv
 
 bindsym $mod+a focus parent
 
-bindsym $mod+Return floating toggle
-bindsym $mod+Control+Return focus mode_toggle
+bindsym $mod+p floating toggle
+bindsym Control+$mod+p focus mode_toggle
 
 floating_modifier $mod normal
 

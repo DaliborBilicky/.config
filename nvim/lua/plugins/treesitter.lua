@@ -14,6 +14,7 @@ return {
 			"python",
 			"vim",
 			"vimdoc",
+			"latex",
 		}
 
 		require("nvim-treesitter").setup()

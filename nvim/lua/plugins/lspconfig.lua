@@ -52,5 +52,10 @@ return {
 				require("jdtls.jdtls_setup").setup()
 			end,
 		})
+		vim.lsp.config("texlab", {
+			capabilities = capabilities,
+			handlers = handlers,
+		})
+		vim.lsp.enable("texlab")
 	end,
 }
